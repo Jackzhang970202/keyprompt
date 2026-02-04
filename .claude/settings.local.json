@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell:*)",
+      "Bash(cmd:*)",
+      "Bash(bash:*)",
+      "Bash(sh:*)",
+      "Bash(ls:*)",
+      "Bash(if [ -f \"spec/templates/vscode-settings.json\" ])",
+      "Bash(then:*)",
+      "Bash(fi:*)",
+      "Bash(for:*)",
+      "Bash(do sed:*)",
+      "Bash(done)"
+    ]
+  },
+  "toolDirectory": "../spec-inspur-portable",
+  "templatesPath": "../spec-inspur-portable/.claude/templates"
+}
