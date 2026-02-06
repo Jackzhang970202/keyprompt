@@ -13,7 +13,7 @@ handoffs:
 $ARGUMENTS
 ```
 
-你 **MUST** 考虑用户输入（如果不为空）。用户输入描述了他们想要创建的指令的功能需求。
+你 **MUST** 考虑用户输入。用户输入描述了他们想要创建的指令的功能需求。
 
 ## Outline
 
@@ -22,6 +22,9 @@ $ARGUMENTS
 - 用户自定义模板将存放在 `.claude/user-templates/` 目录
 - 这样可以区分系统内置命令和用户自定义命令
 - 命令命名规范：使用 `user.` 前缀，如 `user.generate-report`
+- 创建命令后，命令会自动复制到系统命令目录，**立即可用，无需重启**
+
+**查看所有可用命令，请使用**: `/speczs.list-commands`
 
 ## 核心执行流程
 
@@ -545,6 +548,26 @@ mkdir -p scripts/powershell  # 如需要脚本
 - 包含详细的执行步骤
 - 添加适当的验证和错误处理
 
+**5.2.5 在系统命令目录创建副本**
+
+为了让新创建的命令立即生效(无需重启 Claude),在系统命令目录创建副本：
+
+```bash
+# 在系统命令目录创建副本
+cp .claude/user-commands/user.[command-name].md .claude/commands/user.[command-name].md
+```
+
+**注意**: 这样做的好处是:
+- ✅ 新命令立即可用,无需重启 Claude
+- ✅ 源文件仍在 `user-commands/` 目录,便于管理
+- ✅ 如果需要修改,编辑 `user-commands/` 中的源文件,然后重新复制
+
+**可选 - 使用符号链接**(Linux/macOS):
+```bash
+# 如果系统支持符号链接,可以使用符号链接代替副本
+ln -sf ../user-commands/user.[command-name].md .claude/commands/user.[command-name].md
+```
+
 **5.3 创建模板文件**
 
 为设计方案中识别的每个模板，创建对应的模板文件：
@@ -620,7 +643,13 @@ ls -lh scripts/powershell/user-[script].ps1
 ```markdown
 ## 🧪 测试新命令
 
-你的新命令已经创建完成！现在可以测试它了。
+你的新命令已经创建完成！✨
+
+### ✅ 命令立即可用
+
+**好消息**: 新命令已经自动复制到系统命令目录,**现在就可以使用,无需重启**！
+
+你可以直接测试新命令了。
 
 ### 测试步骤
 
@@ -721,12 +750,28 @@ ls -lh scripts/powershell/user-[script].ps1
 /user.[command-name] "arg1" "arg2"
 \`\`\`
 
+## ✨ 重要提示
+
+**命令立即可用！**
+
+新创建的命令已经自动复制到系统命令目录,**现在就可以使用,无需重启 Claude**！
+
 ## 下一步
 
 1. **测试命令**: 使用上面的测试步骤验证命令功能
 2. **查看文件**: 检查创建的文件内容
 3. **自定义修改**: 如需要，可以直接编辑文件进行自定义
 4. **参考文档**: 查看 `模板系统使用指南.md` 了解更多
+
+### 命令文件位置
+
+- **源文件** (推荐编辑): `.claude/user-commands/user.[command-name].md`
+- **系统副本** (自动生成): `.claude/commands/user.[command-name].md`
+
+如果修改了源文件,记得重新复制到系统命令目录：
+```bash
+cp .claude/user-commands/user.[command-name].md .claude/commands/user.[command-name].md
+```
 
 ## 管理自定义命令
 

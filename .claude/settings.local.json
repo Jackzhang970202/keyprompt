@@ -11,7 +11,8 @@
       "Bash(fi:*)",
       "Bash(for:*)",
       "Bash(do sed:*)",
-      "Bash(done)"
+      "Bash(done)",
+      "WebSearch"
     ]
   },
   "toolDirectory": "../spec-inspur-portable",
