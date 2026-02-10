@@ -12,9 +12,14 @@
       "Bash(for:*)",
       "Bash(do sed:*)",
       "Bash(done)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(git fetch:*)",
+      "Bash(node:*)",
+      "Bash(git checkout:*)",
+      "Bash(test:*)"
     ]
   },
+  "outputStyle": "default",
   "toolDirectory": "../spec-inspur-portable",
   "templatesPath": "../spec-inspur-portable/.claude/templates"
 }
