@@ -1,9 +1,9 @@
 ---
 description: 通过提出最多5个针对性的澄清问题来识别当前功能规范中未明确的领域，并将答案编码回规范中
-handoffs: 
-  - label: Build Technical Plan
-    agent: speczs.design
-    prompt: Create a plan for the spec. I am building with...
+handoffs:
+  - label: Implement Project
+    agent: speczs.implement
+    prompt: Start the implementation in phases
 scripts:
    sh: scripts/bash/check-prerequisites.sh --json --paths-only
    ps: scripts/powershell/check-prerequisites.ps1 -Json -PathsOnly
@@ -21,7 +21,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 Goal: Detect and reduce ambiguity or missing decision points in the active feature specification and record the clarifications directly in the spec file.
 
-Note: This clarification workflow is expected to run (and be completed) BEFORE invoking `/speczs.design`. If the user explicitly states they are skipping clarification (e.g., exploratory spike), you may proceed, but must warn that downstream rework risk increases.
+Note: This clarification workflow can be run after `/speczs.specify` to further refine the specification. If the user explicitly states they are skipping clarification (e.g., exploratory spike), you may proceed, but must warn that downstream rework risk increases.
 
 Execution steps:
 
@@ -168,7 +168,7 @@ Execution steps:
    - Path to updated spec.
    - Sections touched (list names).
    - Coverage summary table listing each taxonomy category with Status: Resolved (was Partial/Missing and addressed), Deferred (exceeds question quota or better suited for planning), Clear (already sufficient), Outstanding (still Partial/Missing but low impact).
-   - If any Outstanding or Deferred remain, recommend whether to proceed to `/speczs.design` or run `/speczs.clarify` again later post-plan.
+   - If any Outstanding or Deferred remain, recommend whether to proceed to `/speczs.implement` or run `/speczs.clarify` again later.
    - Suggested next command.
 
 Behavior rules:

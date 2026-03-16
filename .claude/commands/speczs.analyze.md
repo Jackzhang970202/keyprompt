@@ -15,7 +15,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Goal
 
-Identify inconsistencies, duplications, ambiguities, and underspecified items across the three core artifacts (`requirement/01-functional.md`, `design/01-architecture.md`, `task/01-development-tasks.md`) before implementation. This command MUST run only after `/speczs.tasks` has successfully produced a complete `task/01-development-tasks.md`.
+Identify inconsistencies, duplications, ambiguities, and underspecified items across the three core artifacts (`requirement/01-functional.md`, `design/01-architecture.md`, `task/01-development-tasks.md`) before implementation. This command MUST run only after `/speczs.specify` has successfully produced a complete set of specification documents including `task/01-development-tasks.md`.
 
 ## Operating Constraints
 
@@ -159,7 +159,7 @@ At end of report, output a concise Next Actions block:
 
 - If CRITICAL issues exist: Recommend resolving before `/speczs.implement`
 - If only LOW/MEDIUM: User may proceed, but provide improvement suggestions
-- Provide explicit command suggestions: e.g., "Run /speczs.specify with refinement", "Run /speczs.design to adjust architecture", "Manually edit tasks.md to add coverage for 'performance-metrics'"
+- Provide explicit command suggestions: e.g., "Run /speczs.specify with refinement", "Run /speczs.modify to adjust architecture or requirements", "Manually edit tasks.md to add coverage for 'performance-metrics'"
 
 ### 8. Offer Remediation
 

@@ -12,7 +12,15 @@
       "Bash(for:*)",
       "Bash(do sed:*)",
       "Bash(done)",
-      "WebSearch"
+      "Bash(find:*)",
+      "Bash(mvn clean install:*)",
+      "Bash(mvn:*)",
+      "Bash(psql:*)",
+      "Bash([[ -f speczs/script/bootstrap.js ]])",
+      "Bash(python:*)",
+      "Bash(xargs grep -l \"LIKE\")",
+      "Bash(grep -l \"like\\\\|LIKE\" \"d:/浪潮/浪潮工作/数据标注/inspur-label0309/backend/inspur-system/src/main/resources/mapper/system\"/*.xml)",
+      "Bash(grep -l \"like\\\\|LIKE\" \"d:/浪潮/浪潮工作/数据标注/inspur-label0309/backend/inspur-biaozhu/src/main/resources/mapper/biaozhu\"/*.xml)"
     ]
   },
   "toolDirectory": "../spec-inspur-portable",

@@ -20,11 +20,11 @@ $ARGUMENTS
 - 想要安全地同步设计到代码，避免丢失手动修改
 
 **关键特性**：
-- 🔍 检测设计文档的变化
-- 📊 对比设计文档与代码实现
-- 🎯 智能识别需要更新的部分
+- 检测设计文档的变化
+- 对比设计文档与代码实现
+- 智能识别需要更新的部分
 - ✋ 保留合理的手动修改
-- 📝 生成详细的变更报告
+- 生成详细的变更报告
 
 ## 执行步骤
 
@@ -504,49 +504,49 @@ $ARGUMENTS
 
 ### 新增文件
 
-- ✅ src/controllers/postController.js
-- ✅ src/routes/postRoutes.js
-- ✅ src/models/Post.js
+- src/controllers/postController.js
+- src/routes/postRoutes.js
+- src/models/Post.js
 
 ### 修改的文件
 
-- ✅ src/models/User.js
+- src/models/User.js
   - 添加 password 字段
   - 修改 createdAt 类型：String → Date
 
-- ✅ src/routes/userRoutes.js
+- src/routes/userRoutes.js
   - 添加 PUT /api/users/:id
   - 添加 DELETE /api/users/:id
 
-- ✅ src/controllers/userController.js
+- src/controllers/userController.js
   - 添加 updateUser 方法
   - 添加 deleteUser 方法
 
-- ✅ .env.example
+- .env.example
   - 添加 JWT_SECRET 配置
 
 ### 保留的手动修改
 
-- ✅ src/middleware/auth.js
+- src/middleware/auth.js
   - 保留了速率限制逻辑
 
-- ✅ src/controllers/userController.js
+- src/controllers/userController.js
   - 保留了邮箱格式验证
 
 ### 延后处理
 
-- ⏸️ src/config/database.js
+- [延后] src/config/database.js
   - DATABASE_URL 更新（P2）
 
-- ⏸️ 数据迁移脚本
+- [延后] 数据迁移脚本
   - createdAt 字段类型迁移
 
 ## 验证结果
 
-- ✅ 语法检查通过
-- ✅ 类型检查通过
-- ⚠️ 测试：3 个测试需要更新
-- ✅ 功能验证通过
+- 语法检查通过
+- 类型检查通过
+- 测试：3 个测试需要更新
+- 功能验证通过
 
 ## 下一步建议
 
@@ -580,7 +580,7 @@ Ref: design/01-architecture.md
 ## 完成报告示例
 
 ```markdown
-✅ 同步完成
+同步完成
 
 **检测到的差异**：15 个
 **已更新**：8 个
@@ -588,19 +588,19 @@ Ref: design/01-architecture.md
 **延后处理**：4 个
 
 **主要更新**：
-- ✅ 添加 User.password 字段
-- ✅ 实现 PUT/DELETE API
-- ✅ 添加 Post 模块
-- ✅ 修复 createdAt 类型
+- 添加 User.password 字段
+- 实现 PUT/DELETE API
+- 添加 Post 模块
+- 修复 createdAt 类型
 
 **保留的手动改进**：
-- ✅ 认证中间件的速率限制
-- ✅ 用户控制器的额外验证
+- 认证中间件的速率限制
+- 用户控制器的额外验证
 
 **验证结果**：
-- ✅ 语法检查通过
-- ✅ 类型检查通过
-- ⚠️ 3 个测试需要更新
+- 语法检查通过
+- 类型检查通过
+- 3 个测试需要更新
 
 **详细报告**：已保存到 SYNC_REPORT.md
 

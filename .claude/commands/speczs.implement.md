@@ -135,4 +135,4 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Confirm the implementation follows the technical plan
    - Report final status with summary of completed work
 
-Note: This command assumes a complete task breakdown exists in task/01-development-tasks.md. If tasks are incomplete or missing, suggest running `/speczs.tasks` first to regenerate the task list.
+Note: This command assumes a complete task breakdown exists in task/01-development-tasks.md. If tasks are incomplete or missing, suggest running `/speczs.specify` first to generate the complete specification including the task list.
